@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- only this folder's scripts run, they can only talk to GitHub, and the preview only frames this site -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel · SyntheticOnyx</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand"><i></i>SyntheticOnyx <small>painel</small></span>
+    <span id="who"></span>
+    <a href="../" target="_blank" rel="noopener">Abrir o site</a>
+    <button id="logout" type="button" hidden>Sair</button>
+  </header>
+
+  <form id="login">
+    <div class="login-gem"></div>
+    <h1>Entrar no painel</h1>
+    <p>Só entra quem pode gravar no repositório <code id="repo"></code>.</p>
+    <label class="field">
+      <span>Token do GitHub</span>
+      <input id="token" type="password" autocomplete="current-password" spellcheck="false" required>
+    </label>
+    <button type="submit" class="primary">Entrar</button>
+    <details class="fold">
+      <summary><span>Como criar o token</span></summary>
+      <div class="fold-body">
+        <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Abrir a página do GitHub que cria o token</a></p>
+        <p><strong>Dono do repositório:</strong> token <em>fine-grained</em>, apenas neste repositório, com <em>Contents: Read and write</em>.</p>
+        <p><strong>Colaborador:</strong> token <em>classic</em> com o escopo <em>public_repo</em>.</p>
+        <p>Defina uma data de validade. O painel não guarda o token: ao recarregar a página ele é esquecido.</p>
+      </div>
+    </details>
+  </form>
+
+  <main id="panel" hidden>
+    <nav id="sections" aria-label="Seções do painel"></nav>
+    <div id="view"></div>
+  </main>
+
+  <div id="savebar" hidden>
+    <span>Há alterações não salvas</span>
+    <button id="discard" type="button">Descartar</button>
+    <button id="save" type="button" class="primary">Salvar <kbd>Ctrl S</kbd></button>
+  </div>
+  <div id="toasts" role="status"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

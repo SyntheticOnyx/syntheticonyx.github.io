@@ -1,0 +1,36 @@
+{
+  "slides": [
+    {
+      "href": "projects/cindra/",
+      "montage": "cindra",
+      "en": {
+        "tag": "New version",
+        "title": "Cindra 1.0.1 is out",
+        "text": "Room lock, streamer mode, @mentions and eight new languages.",
+        "cta": "Meet Cindra"
+      },
+      "pt": {
+        "tag": "Nova versão",
+        "title": "Cindra 1.0.1 chegou",
+        "text": "Trancar a sala, modo streamer, @menções e oito novos idiomas.",
+        "cta": "Conhecer o Cindra"
+      }
+    },
+    {
+      "href": "projects/perseid/",
+      "montage": "perseid",
+      "en": {
+        "tag": "New release",
+        "title": "Perseid is here",
+        "text": "A free, open-source auto clicker with fixed points, profiles and much more.",
+        "cta": "Meet Perseid"
+      },
+      "pt": {
+        "tag": "Lançamento",
+        "title": "Chegou o Perseid",
+        "text": "Um auto clicker gratuito e de código aberto, com pontos fixos, perfis e muito mais.",
+        "cta": "Conhecer o Perseid"
+      }
+    }
+  ]
+}

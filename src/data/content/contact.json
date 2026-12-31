@@ -1,0 +1,18 @@
+{
+  "links": [
+    {
+      "label": "GitHub",
+      "address": "https://github.com/SyntheticOnyx"
+    }
+  ],
+  "en": {
+    "eyebrow": "Get in touch",
+    "title": "Contact",
+    "text": "Questions, feedback or an idea for a project? You can find me here."
+  },
+  "pt": {
+    "eyebrow": "Fale comigo",
+    "title": "Contato",
+    "text": "Dúvidas, sugestões ou uma ideia de projeto? Você me encontra por aqui."
+  }
+}

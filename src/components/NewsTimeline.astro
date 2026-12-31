@@ -1,0 +1,45 @@
+---
+/* news as a horizontal timeline, newest first: all of them on the main page, one project's on its own page.
+   Each one wears the colour of its project */
+import { ui, root, slug, getNews, getProjects, type Lang } from "../i18n";
+import { newsProject, colourOf } from "../data/showcase";
+
+interface Props {
+  lang: Lang;
+  news: Awaited<ReturnType<typeof getNews>>;
+  projects: Awaited<ReturnType<typeof getProjects>>;
+  id: string;
+  class?: string;
+}
+const { lang, news, projects, id, class: extra } = Astro.props;
+const t = ui[lang];
+const colour = (name: string) => {
+  const project = newsProject(name, projects);
+  return project && colourOf(project);
+};
+---
+<section id={id} class:list={["reveal", extra]}>
+  <div class="timeline-head">
+    <div>
+      <div class="eyebrow mono">Devlog</div>
+      <h2>{t.news}</h2>
+    </div>
+    <div class="timeline-arrows" hidden>
+      <button data-scroll="-1" aria-label={t.newer}>‹</button>
+      <button data-scroll="1" aria-label={t.older}>›</button>
+    </div>
+  </div>
+  <ol class="timeline">
+    {news.map((n, i) => (
+      <li class:list={{ latest: i === 0 }} style={colour(slug(n.id)) && `--tint:${colour(slug(n.id))}`}>
+        <time class="mono">{n.data.date.toISOString().slice(0, 10)}</time>
+        <i class="node"></i>
+        <a href={`${root(lang)}news/${slug(n.id)}/`}>
+          {i === 0 && <span class="badge mono">{t.latest}</span>}
+          <h3>{n.data.title}</h3>
+          <p>{n.data.summary}</p>
+        </a>
+      </li>
+    ))}
+  </ol>
+</section>

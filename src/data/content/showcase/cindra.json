@@ -1,0 +1,227 @@
+{
+  "accent": "#e05252",
+  "logo": "/projects/cindra/logo.png",
+  "logoKind": "wordmark",
+  "network": true,
+  "links": [
+    {
+      "href": "https://github.com/SyntheticOnyx/Cindra/blob/main/docs/TROUBLESHOOTING.md",
+      "en": "Help",
+      "pt": "Ajuda"
+    },
+    {
+      "href": "https://github.com/SyntheticOnyx/Cindra/blob/main/docs/PRIVACY.md",
+      "en": "Privacy",
+      "pt": "Privacidade"
+    },
+    {
+      "href": "https://github.com/SyntheticOnyx/Cindra/blob/main/docs/TERMS.md",
+      "en": "Terms",
+      "pt": "Termos"
+    }
+  ],
+  "repo": "https://github.com/SyntheticOnyx/Cindra",
+  "download": "https://github.com/SyntheticOnyx/Cindra/releases/latest",
+  "hero": {
+    "src": "/projects/cindra/room.png",
+    "width": 1920,
+    "height": 1140
+  },
+  "gallery": [
+    {
+      "src": "/projects/cindra/lobby.png",
+      "width": 1920,
+      "height": 1140,
+      "en": "Lobby: choose a name, then create or join a room",
+      "pt": "Lobby: escolha um nome e crie ou entre em uma sala"
+    },
+    {
+      "src": "/projects/cindra/settings.png",
+      "width": 1920,
+      "height": 1140,
+      "en": "Audio settings",
+      "pt": "Ajustes de áudio"
+    },
+    {
+      "src": "/projects/cindra/emoji-picker.png",
+      "width": 420,
+      "height": 460,
+      "en": "Emoji picker",
+      "pt": "Seletor de emojis"
+    }
+  ],
+  "en": {
+    "tagline": "Voice, chat and screen sharing, straight between you and your friends.",
+    "promise": "No account. No sign-up. No company server.",
+    "intro": "Cindra is a lightweight, open-source alternative to Discord and Google Meet for small groups of people who know each other. One person creates a room and the others connect directly to it.",
+    "badges": [
+      "Windows 10 / 11",
+      ".NET 10",
+      "AES-256",
+      "AGPL-3.0"
+    ],
+    "features": [
+      {
+        "title": "Voice",
+        "items": [
+          "Echo cancellation and noise filter (RNNoise)",
+          "Push to talk and global shortcuts that work in games",
+          "Microphone test with adjustable sensitivity",
+          "Volume per person and a talking overlay"
+        ]
+      },
+      {
+        "title": "Screen sharing",
+        "items": [
+          "Full screen, window or fullscreen app",
+          "480p to 1080p at 30 or 60 FPS in H.264",
+          "Optional computer sound in stereo",
+          "Picture-in-picture and several streams at once"
+        ]
+      },
+      {
+        "title": "Chat",
+        "items": [
+          "Images, GIFs, videos, files and voice messages",
+          "Reply, react, edit, delete and @mention",
+          "More than 1,100 color emojis",
+          "Pinned messages, search and link previews"
+        ]
+      },
+      {
+        "title": "Room control",
+        "items": [
+          "The host can kick, ban or lock the room",
+          "Streamer mode hides addresses",
+          "Ping indicator and automatic reconnection",
+          "Available in 10 languages"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Download",
+        "text": "Get the zip from Releases, extract it and run Cindra.exe, keeping the Languages folder next to it. No .NET installation needed."
+      },
+      {
+        "title": "Host",
+        "text": "Type your name, set a password, click Create Room and send your address to your friends."
+      },
+      {
+        "title": "Join",
+        "text": "Friends type their name, your address and the password, then click Join Room."
+      }
+    ],
+    "connections": [
+      [
+        "Same local network",
+        "The host's local IP address"
+      ],
+      [
+        "Over the internet (easiest)",
+        "A virtual network such as Radmin VPN, Hamachi, ZeroTier or Tailscale"
+      ],
+      [
+        "Over the internet (manual)",
+        "Port forwarding on the host's router"
+      ]
+    ],
+    "connectionNote": "The host must be reachable on TCP 5500 and UDP 5501. Allow the app in the Windows Firewall when asked.",
+    "security": "Chat, files, voice and screen are encrypted with AES-256, and the password is never sent over the network. No ads, no telemetry.",
+    "limits": [
+      "There is no certificate or central server. Use a strong password that you use nowhere else. Without a password, encryption only protects against eavesdropping.",
+      "Whoever creates the room can read everything, since all traffic passes through their computer.",
+      "The encryption has not been independently audited.",
+      "Share your address only with people you know."
+    ],
+    "warning": "The executable is not digitally signed, and the app captures screen and audio and reads shortcut keys in the background, so Windows SmartScreen or antivirus software may flag new releases. You can inspect the source code or build it yourself.",
+    "legal": "Not intended for children. Not affiliated with Discord or Google."
+  },
+  "pt": {
+    "tagline": "Voz, chat e compartilhamento de tela, direto entre você e seus amigos.",
+    "promise": "Sem conta. Sem cadastro. Sem servidor de empresa.",
+    "intro": "O Cindra é uma alternativa leve e de código aberto ao Discord e ao Google Meet para pequenos grupos de pessoas que se conhecem. Uma pessoa cria a sala e as outras se conectam direto a ela.",
+    "badges": [
+      "Windows 10 / 11",
+      ".NET 10",
+      "AES-256",
+      "AGPL-3.0"
+    ],
+    "features": [
+      {
+        "title": "Voz",
+        "items": [
+          "Cancelamento de eco e filtro de ruído (RNNoise)",
+          "Aperte para falar e atalhos globais que funcionam em jogos",
+          "Teste de microfone com sensibilidade ajustável",
+          "Volume por pessoa e indicador de quem está falando"
+        ]
+      },
+      {
+        "title": "Tela",
+        "items": [
+          "Tela inteira, janela ou aplicativo em tela cheia",
+          "De 480p a 1080p, a 30 ou 60 FPS, em H.264",
+          "Som do computador em estéreo, opcional",
+          "Picture-in-picture e várias transmissões ao mesmo tempo"
+        ]
+      },
+      {
+        "title": "Chat",
+        "items": [
+          "Imagens, GIFs, vídeos, arquivos e mensagens de voz",
+          "Responder, reagir, editar, apagar e @mencionar",
+          "Mais de 1.100 emojis coloridos",
+          "Mensagens fixadas, busca e prévia de links"
+        ]
+      },
+      {
+        "title": "Controle da sala",
+        "items": [
+          "Quem cria pode expulsar, banir ou trancar a sala",
+          "Modo streamer esconde os endereços",
+          "Indicador de ping e reconexão automática",
+          "Disponível em 10 idiomas"
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Baixe",
+        "text": "Pegue o zip em Releases, extraia e abra o Cindra.exe, mantendo a pasta Languages ao lado. Não precisa instalar o .NET."
+      },
+      {
+        "title": "Crie",
+        "text": "Digite seu nome, defina uma senha, clique em Create Room e mande seu endereço para os amigos."
+      },
+      {
+        "title": "Entre",
+        "text": "Os amigos digitam o nome, o seu endereço e a senha, e clicam em Join Room."
+      }
+    ],
+    "connections": [
+      [
+        "Mesma rede local",
+        "O IP local de quem criou a sala"
+      ],
+      [
+        "Pela internet (mais fácil)",
+        "Uma rede virtual, como Radmin VPN, Hamachi, ZeroTier ou Tailscale"
+      ],
+      [
+        "Pela internet (manual)",
+        "Redirecionamento de portas no roteador de quem criou a sala"
+      ]
+    ],
+    "connectionNote": "Quem cria a sala precisa estar acessível em TCP 5500 e UDP 5501. Libere o app no Firewall do Windows quando ele pedir.",
+    "security": "Chat, arquivos, voz e tela são criptografados com AES-256, e a senha nunca é enviada pela rede. Sem anúncios e sem telemetria.",
+    "limits": [
+      "Não há certificado nem servidor central. Use uma senha forte que você não usa em nenhum outro lugar. Sem senha, a criptografia só protege contra escuta.",
+      "Quem cria a sala consegue ler tudo, pois todo o tráfego passa pelo computador dessa pessoa.",
+      "A criptografia não passou por auditoria independente.",
+      "Passe seu endereço apenas para quem você conhece."
+    ],
+    "warning": "O executável não tem assinatura digital, e o app captura tela e áudio e lê atalhos em segundo plano, então o SmartScreen ou o antivírus podem alertar em versões novas. Você pode inspecionar o código ou compilar por conta própria.",
+    "legal": "Não destinado a crianças. Sem vínculo com o Discord ou o Google."
+  }
+}

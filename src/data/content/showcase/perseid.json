@@ -1,0 +1,164 @@
+{
+  "accent": "#f2a93b",
+  "logo": "/projects/perseid/wordmark.svg",
+  "logoKind": "wordmark",
+  "repo": "https://github.com/SyntheticOnyx/Perseid",
+  "download": "https://github.com/SyntheticOnyx/Perseid/releases/latest",
+  "hero": {
+    "src": "/projects/perseid/window.png",
+    "width": 1520,
+    "height": 1148
+  },
+  "gallery": [
+    { "src": "/projects/perseid/running.png", "width": 1520, "height": 1148, "en": "Running, with the measured rate and the progress", "pt": "Em execução, com a taxa medida e o progresso" },
+    { "src": "/projects/perseid/hotkey.png", "width": 740, "height": 708, "en": "Activation hotkey", "pt": "Atalho de ativação" },
+    { "src": "/projects/perseid/points.png", "width": 740, "height": 712, "en": "Fixed points", "pt": "Pontos fixos" },
+    { "src": "/projects/perseid/target.png", "width": 740, "height": 788, "en": "Target window", "pt": "Janela alvo" },
+    { "src": "/projects/perseid/profiles.png", "width": 740, "height": 684, "en": "Profiles", "pt": "Perfis" },
+    { "src": "/projects/perseid/stop.png", "width": 740, "height": 584, "en": "Stop and start", "pt": "Parar e iniciar" },
+    { "src": "/projects/perseid/settings.png", "width": 740, "height": 600, "en": "Settings", "pt": "Configurações" }
+  ],
+  "links": [
+    { "href": "https://github.com/SyntheticOnyx/Perseid/blob/main/Docs/TROUBLESHOOTING.md", "en": "Help with common problems", "pt": "Ajuda com problemas comuns" }
+  ],
+  "en": {
+    "tagline": "A clean, open-source auto clicker for Windows.",
+    "promise": "No network. No account. No third-party dependencies.",
+    "intro": "Named after the Perseid meteor shower: one hit after another. Free, small, readable from the first line to the last and built to stay out of your way.",
+    "badges": ["Windows 10 | 11", ".NET 10", "AGPL-3.0"],
+    "features": [
+      {
+        "title": "Clicking",
+        "items": [
+          "Left, middle or right button",
+          "Single, double or triple clicks",
+          "A keyboard key held down while it clicks",
+          "Safe Mode holds each click for a random 15 to 40 ms"
+        ]
+      },
+      {
+        "title": "Timing",
+        "items": [
+          "Constant interval, or a random one between your minimum and maximum",
+          "From 1 ms upwards, on a dedicated high-resolution thread",
+          "A timeline shows how the clicks will be spread",
+          "Estimated clicks per second, and the measured rate while running"
+        ]
+      },
+      {
+        "title": "Where and when",
+        "items": [
+          "At the cursor, or on up to 200 fixed points, each with its own wait",
+          "A target window: clicks only while it is in focus",
+          "Stop after a number of clicks or an amount of time",
+          "A countdown of 3, 5 or 10 seconds before starting"
+        ]
+      },
+      {
+        "title": "Hotkeys",
+        "items": [
+          "Any key or mouse button, or up to three together",
+          "Toggle to start and stop, or hold to click",
+          "A warning when the key is taken by another program"
+        ]
+      },
+      {
+        "title": "Profiles",
+        "items": [
+          "Each profile keeps a whole setup and its own hotkey",
+          "Switch from the window or from the tray"
+        ]
+      },
+      {
+        "title": "Comfort",
+        "items": [
+          "Seven languages, following Windows on first launch",
+          "Optional tray icon, always on top and start/stop sounds",
+          "Never clicks on its own window"
+        ]
+      }
+    ],
+    "steps": [
+      { "title": "Download", "text": "Get Perseid.exe from Releases and put it in a folder of your own. It needs the .NET 10 Desktop Runtime (x64)." },
+      { "title": "Set up", "text": "Choose the mouse button, the speed and, if you want, where and when to click." },
+      { "title": "Toggle", "text": "Put the pointer where you want the clicks and press F6. Press it again to stop." }
+    ],
+    "security": "Nothing in Perseid connects to the internet: no account, no telemetry, no update checks. Settings stay in a config.json file next to the program, and what it reads from the keyboard or mouse to catch your hotkey is never recorded.",
+    "limits": [
+      "Windows blocks simulated clicks on programs run as administrator; Perseid warns you and offers to restart with the same rights",
+      "With Safe Mode on, the real rate tops out at around 35 clicks per second"
+    ],
+    "warning": "The executable is not digitally signed and the app simulates input, so SmartScreen or antivirus software may flag new releases. Each release comes with a SHA-256 file to check your download, and the source code is there to be inspected.",
+    "legal": "Provided as is, for automation, productivity and accessibility. Many games and online services forbid auto clickers; follow the laws and terms that apply to you."
+  },
+  "pt": {
+    "tagline": "Um auto clicker limpo e de código aberto para Windows.",
+    "promise": "Sem rede. Sem conta. Sem dependências de terceiros.",
+    "intro": "O nome vem da chuva de meteoros Perseidas: um impacto atrás do outro. Gratuito, pequeno, legível da primeira à última linha e feito para não atrapalhar.",
+    "badges": ["Windows 10 | 11", ".NET 10", "AGPL-3.0"],
+    "features": [
+      {
+        "title": "Clique",
+        "items": [
+          "Botão esquerdo, do meio ou direito",
+          "Clique simples, duplo ou triplo",
+          "Uma tecla do teclado segurada enquanto clica",
+          "O Modo Segurança segura cada clique por 15 a 40 ms, sorteados"
+        ]
+      },
+      {
+        "title": "Tempo",
+        "items": [
+          "Intervalo constante, ou sorteado entre o seu mínimo e máximo",
+          "A partir de 1 ms, em uma thread dedicada de alta resolução",
+          "Uma linha do tempo mostra como os cliques vão se espalhar",
+          "Cliques por segundo estimados e a taxa medida durante a execução"
+        ]
+      },
+      {
+        "title": "Onde e quando",
+        "items": [
+          "No cursor, ou em até 200 pontos fixos, cada um com sua espera",
+          "Janela alvo: só clica enquanto ela estiver em foco",
+          "Para após um número de cliques ou um tempo",
+          "Contagem de 3, 5 ou 10 segundos antes de começar"
+        ]
+      },
+      {
+        "title": "Atalhos",
+        "items": [
+          "Qualquer tecla ou botão do mouse, ou até três juntos",
+          "Alternar para ligar e desligar, ou segurar para clicar",
+          "Aviso quando a tecla já está em uso por outro programa"
+        ]
+      },
+      {
+        "title": "Perfis",
+        "items": [
+          "Cada perfil guarda todos os ajustes e o próprio atalho",
+          "Troca pela janela ou pela bandeja"
+        ]
+      },
+      {
+        "title": "Conforto",
+        "items": [
+          "Sete idiomas, seguindo o do Windows na primeira abertura",
+          "Bandeja, sempre no topo e sons de ligar e desligar, se quiser",
+          "Nunca clica na própria janela"
+        ]
+      }
+    ],
+    "steps": [
+      { "title": "Baixe", "text": "Pegue o Perseid.exe em Releases e coloque em uma pasta só dele. Precisa do .NET 10 Desktop Runtime (x64)." },
+      { "title": "Configure", "text": "Escolha o botão do mouse, a velocidade e, se quiser, onde e quando clicar." },
+      { "title": "Ligue e desligue", "text": "Deixe o ponteiro onde os cliques devem cair e aperte F6. Aperte de novo para parar." }
+    ],
+    "security": "Nada no Perseid se conecta à internet: sem conta, sem telemetria, sem busca de atualizações. As preferências ficam em um arquivo config.json ao lado do programa, e o que ele lê do teclado ou do mouse para reconhecer o atalho nunca é gravado.",
+    "limits": [
+      "O Windows bloqueia cliques simulados em programas abertos como administrador; o Perseid avisa e oferece reiniciar com os mesmos direitos",
+      "Com o Modo Segurança ligado, a taxa real chega no máximo a cerca de 35 cliques por segundo"
+    ],
+    "warning": "O executável não tem assinatura digital e o app simula cliques, então o SmartScreen ou o antivírus podem alertar em versões novas. Cada versão vem com um arquivo SHA-256 para conferir o download, e o código está aberto para inspeção.",
+    "legal": "Fornecido como está, para automação, produtividade e acessibilidade. Muitos jogos e serviços online proíbem auto clickers; siga as leis e os termos que se aplicam a você."
+  }
+}

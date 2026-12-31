@@ -1,0 +1,89 @@
+---
+import "../styles/global.css";
+import { ui, root, slug, getProjects, languages, langs, type Lang } from "../i18n";
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /* path after the language prefix, used by the language switch */
+  path?: string;
+  /* colour of the whole page (stars, menu, buttons); global.css decides when empty */
+  accent?: string;
+  /* the project the page is about: it may have a sky of its own (scripts/skies.ts) */
+  sky?: string;
+}
+const { lang, title, description, path = "", accent, sky } = Astro.props;
+const t = ui[lang];
+const home = root(lang);
+/* this same page in each language */
+const versions = langs.map((code) => ({ code, name: languages[code], html: ui[code].htmlLang, href: root(code) + path }));
+
+const commands = [
+  { label: t.goProjects, href: `${home}#projects` },
+  { label: t.goNews, href: `${home}#news` },
+  { label: t.goAbout, href: `${home}#about` },
+  { label: t.goContact, href: `${home}#contact` },
+  ...versions.filter((v) => v.code !== lang).map((v) => ({ label: `${t.language}: ${v.name}`, href: v.href })),
+  ...(await getProjects(lang)).map((p) => ({
+    label: p.data.title,
+    href: `${home}projects/${slug(p.id)}/`,
+    project: slug(p.id),
+  })),
+];
+---
+<!doctype html>
+<html lang={t.htmlLang} style={accent && `--accent:${accent}`}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title ? `${title} · SyntheticOnyx` : "SyntheticOnyx"}</title>
+  <meta name="description" content={description ?? t.description} />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  {versions.filter((v) => v.code !== lang).map((v) => <link rel="alternate" hreflang={v.html} href={new URL(v.href, Astro.site)} />)}
+  <script is:inline>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <canvas id="stars" data-sky={sky} aria-hidden="true"></canvas>
+
+  <header>
+    <div class="wrap">
+      <a class="brand" href={home}><span class="gem"></span>SyntheticOnyx</a>
+      <nav>
+        <a href={home} data-section="top">{t.home}</a>
+        <a href={`${home}#projects`} data-section="projects">{t.projects}</a>
+        <a href={`${home}#news`} data-section="news">{t.news}</a>
+        <a href={`${home}#about`} data-section="about">{t.about}</a>
+        <a href={`${home}#contact`} data-section="contact">{t.contact}</a>
+      </nav>
+      <div class="tools">
+        <button class="chip" id="openPalette" aria-label={t.search}>
+          <span>Ctrl K</span>
+          <!-- phones have no keyboard: a magnifying glass instead -->
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.5-4.5" /></svg>
+        </button>
+        <details class="lang">
+          <summary class="chip" aria-label={t.language}>{lang.toUpperCase()}</summary>
+          <ul>
+            {versions.map((v) => <li><a href={v.href} lang={v.html} hreflang={v.html} aria-current={v.code === lang ? "true" : undefined}>{v.name}</a></li>)}
+          </ul>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <slot />
+
+  <footer><div class="wrap">© {new Date().getFullYear()} SyntheticOnyx</div></footer>
+
+  <dialog id="palette">
+    <input id="search" autocomplete="off" placeholder={t.search} aria-label={t.search} />
+    <div id="results"></div>
+  </dialog>
+  <script type="application/json" id="commands" set:html={JSON.stringify(commands).replace(/</g, "\\u003c")} />
+
+  <script>
+    import "../scripts/site.ts";
+  </script>
+</body>
+</html>

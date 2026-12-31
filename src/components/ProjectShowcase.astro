@@ -1,0 +1,183 @@
+---
+import { ui, root, slug, getNews, getProjects, type Lang } from "../i18n";
+import type { Showcase } from "../data/showcase/types";
+import NewsTimeline from "./NewsTimeline.astro";
+
+interface Props {
+  lang: Lang; name: string; data: Showcase; itch?: string; colour?: string;
+  /* this project's news, and every project (the timeline takes colours from them) */
+  news: Awaited<ReturnType<typeof getNews>>; projects: Awaited<ReturnType<typeof getProjects>>;
+}
+const { lang, name, data, itch, colour, news, projects } = Astro.props;
+const t = data[lang];
+const labels = {
+  en: { download: "Download", code: "View on GitHub", features: "Features", how: "How it works", direct: "Everyone connects straight to whoever created the room. There is nothing in between.", host: "Host", friend: "Friend", start: "Quick start", shots: "Screenshots", connect: "Connecting", where: "Where your friends are", use: "What to use", security: "Security", limits: "Know the limits", zoom: "Enlarge image" },
+  pt: { download: "Baixar", code: "Ver no GitHub", features: "Recursos", how: "Como funciona", direct: "Todo mundo se conecta direto a quem criou a sala. Não há nada no meio.", host: "Sala", friend: "Amigo", start: "Começo rápido", shots: "Capturas de tela", connect: "Como conectar", where: "Onde estão seus amigos", use: "O que usar", security: "Segurança", limits: "Conheça os limites", zoom: "Ampliar imagem" },
+}[lang];
+const portrait = data.hero && data.hero.height > data.hero.width;
+const friends = [[90, 60], [510, 60], [90, 240], [510, 240]];
+---
+<!-- data-own-colour tells the panel's preview that the project's colour wins over the page's -->
+<main class="wrap showcase" data-labels={JSON.stringify(labels)} data-own-colour={colour}>
+  <a class="chip" href={`${root(lang)}#projects`}>← {ui[lang].back}</a>
+
+  <div class="sc-hero">
+    {data.logoKind === "wordmark" ? (
+      <h1><img class="wordmark" src={data.logo} alt={name} width="1200" height="400" /></h1>
+    ) : (
+      <h1><img class="icon" src={data.logo} alt="" width="128" height="128" />{name}</h1>
+    )}
+    {t.notice && <p class="sc-notice">{t.notice}</p>}
+    <p class="sc-tagline">{t.tagline}</p>
+    <p class="sc-promise">{t.promise}</p>
+    <div class="sc-actions">
+      <a class="btn" href={data.download} target="_blank" rel="noopener">↓ {labels.download}</a>
+      <a class="btn ghost" href={data.repo} target="_blank" rel="noopener">{labels.code}</a>
+      {itch && <a class="btn ghost itch" href={itch} target="_blank" rel="noopener">{ui[lang].itch}</a>}
+    </div>
+    <ul class="sc-badges">{t.badges.map((b) => <li class="chip">{b}</li>)}</ul>
+    {news.length > 0 && (
+      <a class="sc-latest" href={`${root(lang)}news/${slug(news[0].id)}/`}>
+        <span class="badge mono">{ui[lang].latest}</span> {news[0].data.title} →
+      </a>
+    )}
+  </div>
+
+  {data.hero && (
+    <button class:list={["shot", "sc-main", { portrait }]} data-zoom={data.hero.src} aria-label={labels.zoom}>
+      <img src={data.hero.src} width={data.hero.width} height={data.hero.height} alt={name} />
+    </button>
+  )}
+  <p class="sc-intro">{t.intro}</p>
+
+  {news.length > 0 && <NewsTimeline lang={lang} news={news} projects={projects} id="updates" class="sc-news" />}
+
+  <section class="reveal">
+    <h2>{labels.features}</h2>
+    <div class="sc-grid">
+      {t.features.map((f) => (
+        <div class="panel"><h3>{f.title}</h3><ul>{f.items.map((i) => <li>{i}</li>)}</ul></div>
+      ))}
+    </div>
+  </section>
+
+  {data.network && <section class="reveal">
+    <h2>{labels.how}</h2>
+    <p>{labels.direct}</p>
+    <svg class="sc-net" viewBox="0 0 600 300" role="img" aria-label={labels.direct}>
+      {friends.map(([x, y]) => <line x1={x} y1={y} x2="300" y2="150" />)}
+      <circle class="host" cx="300" cy="150" r="44" />
+      <text x="300" y="155">{labels.host}</text>
+      {friends.map(([x, y]) => (<><circle cx={x} cy={y} r="32" /><text x={x} y={y + 4}>{labels.friend}</text></>))}
+    </svg>
+  </section>}
+
+  <section class="reveal">
+    <h2>{labels.start}</h2>
+    <ol class="sc-steps">
+      {t.steps.map((s) => <li class="panel"><h3>{s.title}</h3><p>{s.text}</p></li>)}
+    </ol>
+  </section>
+
+  {data.gallery && <section class="reveal">
+    <h2>{labels.shots}</h2>
+    <div class="sc-gallery">
+      {data.gallery.map((g) => (
+        <figure>
+          <button class="shot" data-zoom={g.src} aria-label={labels.zoom}>
+            <img src={g.src} width={g.width} height={g.height} alt={g[lang]} loading="lazy" />
+          </button>
+          <figcaption>{g[lang]}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>}
+
+  {t.connections && <section class="reveal">
+    <h2>{labels.connect}</h2>
+    <table class="sc-table">
+      <thead><tr><th>{labels.where}</th><th>{labels.use}</th></tr></thead>
+      <tbody>{t.connections.map(([where, use]) => <tr><td>{where}</td><td>{use}</td></tr>)}</tbody>
+    </table>
+    <p>{t.connectionNote}</p>
+  </section>}
+
+  <section class="reveal">
+    <h2>{labels.security}</h2>
+    {t.security && <p>{t.security}</p>}
+    {t.limits && <div class="panel sc-limits">
+      <h3>{labels.limits}</h3>
+      <ul>{t.limits.map((l) => <li>{l}</li>)}</ul>
+    </div>}
+    <p class="sc-warning">{t.warning}</p>
+  </section>
+
+  <section class="reveal sc-end">
+    <a class="btn" href={data.download} target="_blank" rel="noopener">↓ {labels.download}</a>
+    {data.links && <p>
+      {data.links.map((link, i) => (<>{i > 0 && " · "}<a href={link.href} target="_blank" rel="noopener">{link[lang]}</a></>))}
+    </p>}
+    <p>{t.legal}</p>
+  </section>
+
+  <dialog id="zoom"><img alt="" /></dialog>
+</main>
+
+<style>
+  .showcase { padding-top: 28px; }
+  .sc-hero { position: relative; isolation: isolate; text-align: center; padding: 28px 0 36px; }
+  /* the glow spills past the block and fades out completely, so it never shows an edge */
+  .sc-hero::before { content: ""; position: absolute; z-index: -1; left: 50%; translate: -50% 0; top: -200px; width: 100vw; height: calc(100% + 280px); pointer-events: none;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 20%, transparent), color-mix(in srgb, var(--accent) 8%, transparent) 55%, transparent); }
+  .sc-hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.15; letter-spacing: -.025em; }
+  .sc-hero .wordmark { width: min(420px, 90%); height: auto; }
+  .sc-hero .icon { display: block; width: 112px; height: 112px; margin: 0 auto 16px; border-radius: 22px; }
+  .sc-latest { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; margin-top: 20px; font-size: .92rem; }
+  .sc-latest:hover { color: var(--accent); }
+  .sc-notice { display: inline-block; margin-top: 14px; border: 1px dashed var(--accent); border-radius: 8px; padding: 6px 14px; font-size: .85rem; color: var(--text); }
+  .sc-main.portrait { max-width: 400px; margin: 0 auto; }
+  .sc-tagline { color: var(--text); font-size: clamp(1.15rem, 3vw, 1.55rem); max-width: 640px; margin: 18px auto 6px; line-height: 1.35; }
+  .sc-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .ghost { background: none; border: 1px solid var(--line); color: var(--text); }
+  .sc-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; margin-top: 18px; }
+  .shot { display: block; width: 100%; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: zoom-in; transition: border-color .2s, transform .2s; }
+  .shot:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .sc-main { box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 45%, transparent); }
+  .sc-intro { max-width: 720px; margin: 28px auto 0; text-align: center; font-size: 1.05rem; }
+  .sc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .panel h3 { margin-bottom: 8px; }
+  ul, ol { color: var(--muted); }
+  .sc-grid ul, .sc-limits ul { padding-left: 18px; font-size: .93rem; }
+  .sc-grid li::marker, .sc-limits li::marker { color: var(--accent); }
+  .sc-net { display: block; width: 100%; max-width: 620px; margin: 24px auto 0; }
+  .sc-net line { stroke: var(--accent); stroke-width: 2; stroke-dasharray: 6 8; animation: flow 1.4s linear infinite; }
+  .sc-net circle { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+  .sc-net .host { stroke: var(--accent); }
+  .sc-net text { fill: var(--text); font-size: 14px; text-anchor: middle; }
+  @keyframes flow { to { stroke-dashoffset: -28; } }
+  .sc-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; list-style: none; counter-reset: step; }
+  .sc-steps li::before { counter-increment: step; content: "0" counter(step); display: block; color: var(--accent); font: 1.5rem var(--mono); margin-bottom: 8px; }
+  .sc-gallery { display: grid; grid-template-columns: 2.6fr 1fr; gap: 16px; align-items: start; }
+  .sc-gallery figure:first-child, .sc-gallery figure:last-child:nth-child(2) { grid-column: 1 / -1; }
+  /* with many shots: the first one large, the others three to a row */
+  .sc-gallery:has(figure:nth-child(4)) { grid-template-columns: repeat(3, 1fr); }
+  figcaption { color: var(--muted); font-size: .85rem; margin-top: 8px; text-align: center; }
+  .sc-table { width: 100%; border-collapse: collapse; margin-bottom: 14px; font-size: .93rem; }
+  .sc-table th, .sc-table td { text-align: left; padding: 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .sc-table td { color: var(--muted); }
+  .sc-limits { margin-top: 18px; }
+  .sc-warning { margin-top: 16px; border-left: 3px solid var(--accent); padding-left: 14px; font-size: .9rem; }
+  .sc-end { text-align: center; }
+  .sc-end p { margin-top: 14px; font-size: .9rem; }
+  .sc-end a:not(.btn) { color: var(--text); }
+  #zoom { width: min(1400px, 96vw); max-width: 96vw; }
+  #zoom img { display: block; width: 100%; max-height: 90vh; object-fit: contain; cursor: zoom-out; }
+  /* phones: screenshots side by side, swiped, instead of a tall stack */
+  @media (max-width: 640px) {
+    .sc-gallery { display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+    .sc-gallery figure { flex: 0 0 86%; scroll-snap-align: start; }
+    .sc-gallery .shot img { height: 220px; object-fit: contain; } /* same height for wide and tall ones; a tap enlarges */
+  }
+  @media (prefers-reduced-motion: reduce) { .sc-net line { animation: none; } }
+</style>

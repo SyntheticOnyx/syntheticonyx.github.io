@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+previews/
+.claude/
+.env
+.painel-backup/
+guardado/

@@ -1,0 +1,73 @@
+{
+  "name": "Gustavo Prada Hinkel",
+  "aliases": [
+    "SyntheticOnyx",
+    "MrGukel"
+  ],
+  "en": {
+    "title": "About me",
+    "role": "2D game developer · Programmer, artist and animator",
+    "text": "I have been working with audiovisual things for a long time: programming, art and animation. Games are where all of it meets, and I have been making them for years.\n\nI like looking after both halves of a game: the mechanics and systems that feel right in your hands, and the art and movement that bring them to life. Now and then the same care turns into a lightweight Windows tool, like some of the ones you will find here.",
+    "groups": [
+      {
+        "title": "Art and animation",
+        "items": [
+          "Pixel art",
+          "2D animation",
+          "Vector art"
+        ]
+      },
+      {
+        "title": "Engines",
+        "items": [
+          "Godot",
+          "GameMaker",
+          "Unity"
+        ]
+      },
+      {
+        "title": "Programming",
+        "items": [
+          "C#",
+          "GDScript",
+          "GML",
+          "JavaScript",
+          "Python"
+        ]
+      }
+    ]
+  },
+  "pt": {
+    "title": "Sobre mim",
+    "role": "Desenvolvedor de jogos 2D · Programação, arte e animação",
+    "text": "Trabalho com audiovisual há muito tempo: programação, arte e animação. Os jogos são onde tudo isso se encontra, e já faz anos que os crio.\n\nGosto de cuidar das duas metades de um jogo: as mecânicas e os sistemas que respondem bem nas mãos, e a arte e o movimento que dão vida a eles. De vez em quando o mesmo cuidado vira uma ferramenta leve para Windows, como algumas das que estão aqui.",
+    "groups": [
+      {
+        "title": "Arte e animação",
+        "items": [
+          "Pixel art",
+          "Animação 2D",
+          "Arte vetorial"
+        ]
+      },
+      {
+        "title": "Engines",
+        "items": [
+          "Godot",
+          "GameMaker",
+          "Unity"
+        ]
+      },
+      {
+        "title": "Programação",
+        "items": [
+          "C#",
+          "GDScript",
+          "GML",
+          "JavaScript",
+          "Python"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+---
+import Base from "../../layouts/Base.astro";
+import { ui, root, slug, langPaths, getNews, getProjects } from "../../i18n";
+import announcements from "../../data/content/announcements.json";
+import about from "../../data/content/about.json";
+import contact from "../../data/content/contact.json";
+import { colourOf, newsProject } from "../../data/showcase";
+import { art } from "../../data/art";
+import Montage from "../../components/Montage.astro";
+import NewsTimeline from "../../components/NewsTimeline.astro";
+
+export const getStaticPaths = langPaths;
+const { lang } = Astro.props;
+const t = ui[lang];
+const home = root(lang);
+const me = about[lang];
+const reach = contact[lang];
+/* only web and e-mail addresses become links */
+const links = contact.links.filter((link) => /^(https:\/\/|mailto:)/.test(link.address));
+/* announcements may point to a page of this site or to a full https address */
+const slides = announcements.slides as (typeof announcements.slides[number] & { image?: string })[];
+const link = (href: string) => (href.startsWith("https://") ? href : `${home}${href}`);
+const news = await getNews(lang);
+const projects = await getProjects(lang);
+/* an announcement wears the colour of the project (or of the news' project) it leads to; else the site's gold */
+const accentOf = (href: string) => {
+  const [, kind, name] = href.match(/^(projects|news)\/([^/]+)/) ?? [];
+  const project = kind === "news" ? newsProject(name, projects) : projects.find((p) => slug(p.id) === name);
+  const colour = project && colourOf(project);
+  return colour ? `--accent:${colour}` : undefined;
+};
+---
+<Base lang={lang}>
+  <main class="wrap" id="top">
+    <!-- the hub: the name in the middle and the projects in orbit around it (one button on small screens) -->
+    <div class="hub">
+      <!-- only the written part is centred: the gem hangs above it without pushing it down -->
+      <div class="hub-name">
+        <!-- the same crystal as beside the name in the header, without its glow -->
+        <span class="hub-gem" aria-hidden="true"></span>
+        <h1>Synthetic<b>Onyx</b></h1>
+        <p>{t.heroTagline}</p>
+      </div>
+      <ul class="orbit" aria-label={t.projects}>
+        {projects.slice(0, 8).map((p) => {
+          const icon = p.data.icon ?? (p.data.coverFit === "icon" ? p.data.cover : undefined);
+          return (
+            <li style={colourOf(p) && `--tint:${colourOf(p)}`}>
+              <a href={`${home}projects/${slug(p.id)}/`}>
+                {icon ? <img src={icon} alt="" width="26" height="26" /> : <i></i>}
+                {p.data.title}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <a class="explore" href="#projects">
+        <span class="stack" aria-hidden="true">
+          {projects.slice(0, 3).map((p) => {
+            const icon = p.data.icon ?? (p.data.coverFit === "icon" ? p.data.cover : undefined);
+            return icon ? <img src={icon} alt="" width="30" height="30" /> : <i></i>;
+          })}
+        </span>
+        <span class="label">{t.explore}</span>
+        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6" /></svg></span>
+      </a>
+    </div>
+
+    <div class="stage" id="stage" aria-roledescription="carousel">
+      <!-- on wide screens the slides fade into each other; on narrow ones this is a row dragged with the finger -->
+      <div class="track">
+        {slides.map((s, i) => (
+          <div class:list={["slide", { on: i === 0 }]} style={accentOf(s.href)}>
+            <Montage kind={s.montage} image={s.image} />
+            <div class="copy">
+              <div><span class="badge mono">{s[lang].tag}</span></div>
+              <h2>{s[lang].title}</h2>
+              <p>{s[lang].text}</p>
+              <div><a class="btn" href={link(s.href)}>{s[lang].cta}</a></div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="dock">
+        {slides.map((s, i) => (
+          <button class="tab" data-slide={i} aria-label={s[lang].title} style={accentOf(s.href)}><i><b></b></i><span>{s[lang].title}</span></button>
+        ))}
+        <div class="ctrl">
+          <button id="prev" aria-label={t.prev}>‹</button>
+          <button id="pause" aria-label={t.pause}>❚❚</button>
+          <button id="next" aria-label={t.next}>›</button>
+        </div>
+      </div>
+    </div>
+
+    <section id="projects">
+      <div class="eyebrow mono">{t.portfolio}</div>
+      <h2>{t.projects}</h2>
+      <div class="filters">
+        {(["all", "games", "apps", "web", "tools"] as const).filter((f) => f === "all" || f === "games" || projects.some((p) => p.data.category === f)).map((f) => (
+          <button class="chip" data-filter={f} aria-pressed={f === "all" ? "true" : "false"}>{t[f]}</button>
+        ))}
+      </div>
+      <label class="finder">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.5-4.5" /></svg>
+        <input type="search" placeholder={t.findProject} aria-label={t.findProject} autocomplete="off" spellcheck="false" />
+      </label>
+      <!-- pages of projects, dragged sideways or turned with the arrows (site.ts) -->
+      <div class="shelf reveal">
+      <div class="grid">
+        {projects.map((p) => (
+          <button class="card" data-project={slug(p.id)} data-cat={p.data.category} style={colourOf(p) && `--tint:${colourOf(p)}`}>
+            {p.data.cover ? (
+              <span class:list={["cover", p.data.coverFit, { "has-mini": p.data.icon }]}>
+                <img src={p.data.cover} alt="" loading="lazy" />
+                {/* the compact row on phones shows the icon instead of a wide logo */}
+                {p.data.icon && <img class="mini" src={p.data.icon} alt="" loading="lazy" />}
+              </span>
+            ) : (
+              <div class="cover" set:html={art[p.data.art]} />
+            )}
+            <div class="body">
+              <h3>{p.data.title}</h3>
+              <p>{p.data.summary}</p>
+              <div class="meta mono"><span>{p.data.tech}</span><span>{p.data.status}</span></div>
+            </div>
+          </button>
+        ))}
+      </div>
+      <p class="none" aria-live="polite" data-empty={t.nothingYet} data-nomatch={t.noMatch} hidden></p>
+      <div class="pager" hidden>
+        <button data-page="-1" aria-label={t.prev}>‹</button>
+        <span class="mono"></span>
+        <button data-page="1" aria-label={t.next}>›</button>
+      </div>
+      </div>
+    </section>
+
+    <NewsTimeline lang={lang} news={news} projects={projects} id="news" />
+
+    <section id="about">
+      <div class="eyebrow mono">{t.who}</div>
+      <h2>{me.title}</h2>
+      <div class="panel about reveal">
+        <h3 class="about-name">{about.name}</h3>
+        <ul class="aka">{about.aliases.map((a) => <li>{a}</li>)}</ul>
+        <p class="role">{me.role}</p>
+        {/* a blank line in the text starts a new paragraph */}
+        <div class="story">{me.text.split(/\n\s*\n/).map((paragraph) => <p>{paragraph}</p>)}</div>
+        <div class="crafts">
+          {me.groups.map((group) => (
+            <div class="craft">
+              <h3>{group.title}</h3>
+              <ul>{group.items.map((item) => <li>{item}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="reveal">
+      <div class="eyebrow mono">{reach.eyebrow}</div>
+      <h2>{reach.title}</h2>
+      <p>{reach.text}</p>
+      <ul class="contacts">
+        {links.map((link) => (
+          <li>
+            <a href={link.address} target={link.address.startsWith("https://") ? "_blank" : undefined} rel="noopener">
+              <b>{link.label}</b>
+              <span>{link.address.replace(/^mailto:|^https:\/\/(www\.)?|\/$/g, "")}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </main>
+
+  <!-- pieces the admin panel's preview copies when something does not exist on the page yet -->
+  <template id="preview-parts" data-back={t.back} data-itch={t.itch} data-full={t.fullPage}>
+    {["cindra", "perseid"].map((kind) => <Montage kind={kind} />)}
+    {Object.entries(art).map(([name, drawing]) => <div class="art" data-art={name} set:html={drawing} />)}
+  </template>
+
+  <dialog id="detail"></dialog>
+  {projects.map((p) => (
+    <template id={`project-${slug(p.id)}`}>
+      {p.data.cover ? (
+        <span class:list={["cover big", p.data.coverFit]}><img src={p.data.cover} alt="" /></span>
+      ) : (
+        <div class="cover big" set:html={art[p.data.art]} />
+      )}
+      <div class="body">
+        <div class="mono eyebrow">{p.data.tech} · {p.data.status}</div>
+        <h2>{p.data.title}</h2>
+        <p>{p.data.summary}</p>
+        <a class="btn" href={`${home}projects/${slug(p.id)}/`}>{t.fullPage}</a>
+        {p.data.itch?.startsWith("https://") && <a class="btn ghost" href={p.data.itch} target="_blank" rel="noopener">{t.itch}</a>}
+        <form method="dialog"><button class="chip">{t.close}</button></form>
+      </div>
+    </template>
+  ))}
+</Base>

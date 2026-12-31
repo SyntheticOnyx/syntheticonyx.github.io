@@ -1,0 +1,57 @@
+---
+import { render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import { ui, root, slug, langPaths, getNews, getProjects } from "../../../i18n";
+import { newsProject, colourOf } from "../../../data/showcase";
+import { art } from "../../../data/art";
+
+export async function getStaticPaths() {
+  const paths = await Promise.all(
+    langPaths().map(async ({ params, props }) =>
+      (await getNews(props.lang)).map((entry) => ({
+        params: { ...params, slug: slug(entry.id) },
+        props: { ...props, entry },
+      })),
+    ),
+  );
+  return paths.flat();
+}
+const { lang, entry } = Astro.props;
+const { Content } = await render(entry);
+const t = ui[lang];
+const project = newsProject(slug(entry.id), await getProjects(lang));
+/* the newest is first, so the one before in the list is newer */
+const all = await getNews(lang);
+const at = all.findIndex((other) => other.id === entry.id);
+const [newer, older] = [all[at - 1], all[at + 1]];
+const day = new Intl.DateTimeFormat(t.htmlLang, { dateStyle: "long", timeZone: "UTC" }).format(entry.data.date);
+---
+<Base lang={lang} title={entry.data.title} description={entry.data.summary} path={`news/${slug(entry.id)}/`} accent={project && colourOf(project)} sky={project && slug(project.id)}>
+  <main class="wrap page">
+    <div class="page-top">
+      <a class="chip" href={`${root(lang)}#news`}>← {t.back}</a>
+      {project && <a class="chip to-project" href={`${root(lang)}projects/${slug(project.id)}/`}>{project.data.title} →</a>}
+    </div>
+    <article class="sheet">
+      {project && (project.data.cover ? (
+        <div class:list={["cover big", project.data.coverFit]}><img src={project.data.cover} alt="" /></div>
+      ) : (
+        <div class="cover big" set:html={art[project.data.art]} />
+      ))}
+      <div class="sheet-body">
+        <div class="sheet-meta">
+          {project && <span class="badge mono">{project.data.title}</span>}
+          <time class="mono" datetime={entry.data.date.toISOString()}>{day}</time>
+        </div>
+        <h1>{entry.data.title}</h1>
+        <p class="lead">{entry.data.summary}</p>
+        <div class="prose"><Content /></div>
+        {project && <a class="btn" href={`${root(lang)}projects/${slug(project.id)}/`}>{t.fullPage}</a>}
+      </div>
+    </article>
+    <div class="siblings">
+      {older && <a class="older" href={`${root(lang)}news/${slug(older.id)}/`}><span class="mono">← {t.older}</span>{older.data.title}</a>}
+      {newer && <a class="newer" href={`${root(lang)}news/${slug(newer.id)}/`}><span class="mono">{t.newer} →</span>{newer.data.title}</a>}
+    </div>
+  </main>
+</Base>
