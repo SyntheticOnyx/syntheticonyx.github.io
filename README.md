@@ -1,6 +1,6 @@
 # SyntheticOnyx - site
 
-Site em [Astro](https://astro.build). Inglês em `/`, português em `/pt/`.
+Site em [Astro](https://astro.build). Inglês em `/`, português em `/pt/`. Quem chega de fora por um endereço em inglês vai para a mesma página no idioma do navegador, se o site tiver; a escolha feita no seletor vale mais e fica lembrada.
 
 ## Painel de admin
 

@@ -1,4 +1,5 @@
 ---
+import { existsSync } from "node:fs";
 import "../styles/global.css";
 import { ui, root, slug, getProjects, languages, langs, type Lang } from "../i18n";
 
@@ -24,24 +25,60 @@ const commands = [
   { label: t.goNews, href: `${home}#news` },
   { label: t.goAbout, href: `${home}#about` },
   { label: t.goContact, href: `${home}#contact` },
-  ...versions.filter((v) => v.code !== lang).map((v) => ({ label: `${t.language}: ${v.name}`, href: v.href })),
+  ...versions.filter((v) => v.code !== lang).map((v) => ({ label: `${t.language}: ${v.name}`, href: v.href, lang: v.code })),
   ...(await getProjects(lang)).map((p) => ({
     label: p.data.title,
     href: `${home}projects/${slug(p.id)}/`,
     project: slug(p.id),
   })),
 ];
+/* what Discord, chats and social networks show for a shared link. A project has its own card in
+   public/og/ when there is one; the others use the site's */
+const card = sky && existsSync(`public/og/${sky}.png`) ? sky : "site";
+const preview = {
+  title: title ? `${title} · SyntheticOnyx` : "SyntheticOnyx",
+  description: description ?? t.description,
+  address: new URL(home + path, Astro.site).href,
+  image: new URL(`/og/${card}.png`, Astro.site).href,
+};
 ---
 <!doctype html>
 <html lang={t.htmlLang} style={accent && `--accent:${accent}`}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{title ? `${title} · SyntheticOnyx` : "SyntheticOnyx"}</title>
-  <meta name="description" content={description ?? t.description} />
+  <title>{preview.title}</title>
+  <meta name="description" content={preview.description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SyntheticOnyx" />
+  <meta property="og:title" content={preview.title} />
+  <meta property="og:description" content={preview.description} />
+  <meta property="og:url" content={preview.address} />
+  <meta property="og:image" content={preview.image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content={accent ?? "#c9a94f"} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   {versions.filter((v) => v.code !== lang).map((v) => <link rel="alternate" hreflang={v.html} href={new URL(v.href, Astro.site)} />)}
   <script is:inline>document.documentElement.classList.add("js");</script>
+  {lang === "en" && (
+    /* The English addresses are the ones people share: someone arriving there from outside goes to
+       the same page in their own language, when the site has it. A choice made in the language
+       switch (scripts/site.ts) wins over the browser. */
+    <script is:inline define:vars={{ versions }}>
+      {
+        let chosen;
+        try { chosen = localStorage.getItem("lang"); } catch {}
+        const inside = document.referrer.startsWith(location.origin + "/");
+        const wanted = [chosen, ...navigator.languages]
+          .map((l) => l && l.split("-")[0].toLowerCase())
+          .find((code) => versions.some((v) => v.code === code));
+        const version = versions.find((v) => v.code === wanted);
+        if (!inside && version && version.code !== "en") location.replace(version.href + location.search + location.hash);
+      }
+    </script>
+  )}
 </head>
 <body>
   <canvas id="stars" data-sky={sky} aria-hidden="true"></canvas>
@@ -65,7 +102,7 @@ const commands = [
         <details class="lang">
           <summary class="chip" aria-label={t.language}>{lang.toUpperCase()}</summary>
           <ul>
-            {versions.map((v) => <li><a href={v.href} lang={v.html} hreflang={v.html} aria-current={v.code === lang ? "true" : undefined}>{v.name}</a></li>)}
+            {versions.map((v) => <li><a href={v.href} data-lang={v.code} lang={v.html} hreflang={v.html} aria-current={v.code === lang ? "true" : undefined}>{v.name}</a></li>)}
           </ul>
         </details>
       </div>

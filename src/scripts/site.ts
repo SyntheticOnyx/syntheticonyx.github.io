@@ -18,6 +18,12 @@ addEventListener("keydown", (e) => {
   langMenu.querySelector("summary")!.focus();
 });
 
+/* a language picked by hand is remembered, and wins over the browser's (layouts/Base.astro) */
+const rememberLang = (code: string) => {
+  try { localStorage.setItem("lang", code); } catch {} // storage blocked: the choice just is not kept
+};
+for (const link of $$(".lang a")) link.addEventListener("click", () => rememberLang(link.dataset.lang!));
+
 /* projects orbiting the name at the top of the home page */
 const hub = $(".hub");
 if (hub) {
@@ -469,7 +475,7 @@ const seen = new IntersectionObserver(
 $$(".reveal").forEach((el) => seen.observe(el));
 
 /* command palette */
-type Command = { label: string; href: string; project?: string };
+type Command = { label: string; href: string; project?: string; lang?: string };
 const commands: Command[] = JSON.parse($("#commands")!.textContent!);
 const palette = $<HTMLDialogElement>("#palette")!;
 const search = $<HTMLInputElement>("#search")!;
@@ -478,6 +484,7 @@ let matches: Command[] = [], selected = 0;
 function run(command?: Command) {
   if (!command) return;
   palette.close();
+  if (command.lang) rememberLang(command.lang);
   if (command.project && openProject(command.project)) return;
   location.assign(command.href);
 }
